@@ -31,4 +31,4 @@ The information in an XML document is held by multiple `directory` and `entry` n
 | `note`        | String              | A note to the element |
 | `requires`    | More Nodes          | A list of what is required for this element to take place. Contains sub-nodes for further information (atm undefined) |
 | `repeats`     | More Nodes          | Defines that this element repeats. Further details in contained sub-nodes (atm undefined) |
-| `priority`    | Integer             | The priority of the node (`0` is highest) |
+| `priority`    | Integer             | The priority of the node (`0` is highest) this is saved as an u16 leaving you with 65535 different priority levels |
