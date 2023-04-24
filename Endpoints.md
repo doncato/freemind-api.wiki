@@ -26,3 +26,15 @@ exactly one *registry* is present and that each *entry* / *directory* has an uni
 
 ## XML Get By ID
 The `/xml/get_by_id/{id}` endpoint accepts an id inserted at the end and will return a partial XML Document containing only the entry or directory which matches the given id
+
+## XML Filter Name & Value
+The `/xml/filter/{name}/{value}` endpoint returns only entries and directories (aka. elements) which contain a sub-node with the supplied name and value. You can provide an asterisk (`*`) as a wildcard in the value to match only names. This function should (and most likely will) also match sub-sub-nodes etc. (e.g.: a search for the name 'pick' and an entry with the structure 'entry->note->meta->pick' will match the entry (same goes for directories))
+
+## XML Due helpers
+There are the following helpers with due dates:
+`/xml/due/over`
+`/xml/due/today`
+`/xml/due/tomorrow`
+`/xml/due/in/{start}/{end}`
+
+All of these filter elements by their `due` sub-node (these endpoints use the same function as the filter endpoint, so both have similar behavior). Obviously these endpoints only return elements which have a 'due' sub-node set with a valid value in it. The 'over' endpoint returns all elements which due date was in the past (before the current day at midnight). The 'today' endpoint returns all elements which due is on the current day and the 'tomorrow' endpoint only returns elements which due date is on tomorrow. With the last endpoint you can specify your own range as two UNIX timestamps, any elements which due date falls in between the supplied start and end is returned. The UNIX timestamp is worked with as a u32. If `0` is supplied as the end value it is replaced with the maximum value. Meaning if you'd wish to catch all elements with any due date you could do so with `/xml/due/in/0/0` 
