@@ -30,5 +30,6 @@ The information in an XML document is held by multiple `directory` and `entry` n
 | `color`       | String              | A color in which the element may be colored (could be hex (e.g. '#FF00FF') or a keyword (e.g. 'red')) |
 | `note`        | String              | A note to the element |
 | `requires`    | More Nodes          | A list of what is required for this element to take place. Contains sub-nodes for further information (atm undefined) |
-| `repeats`     | String          | Defines that this element repeats. When and how it repeats is defined using cron expressions |
+| `repeats`     | String              | Defines that this element repeats. When and how it repeats is defined using cron expressions |
 | `priority`    | Integer             | The priority of the node (`0` is highest) this is saved as an u16 leaving you with 65535 different priority levels |
+| `preparation` | More Nodes          | Defines what preparation is needed (e.g. `time`, `description`) |
