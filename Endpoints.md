@@ -23,6 +23,19 @@ Params:
 
 Calculates the checksum of your full XML document according to the provided `algorithm` and returns the result in plain text
 
+
+### session
+- `/session/auth`
+- `/session/extend`
+
+Params:
+- None
+
+`/session/auth` creates a new session token and returns it in plain text as the body, this token can then be used for authentication instead of a password (a username still needs to be provided). This token will expire (default is after 5min but that might be subject to change).
+When using this token to authenticate against any endpoint it's expiry automatically extended, provided it is still valid.
+
+`/session/extend` will return nothing and will extend the tokens expiry will be extended by twice of the normal amount (so when the default is 5min this endpoint will extend the token to be valid for 10min).
+
 ## XML Endpoints
 All XML Endpoints return as their response bodies XML Documents, if any.
 ### XML Fetch
