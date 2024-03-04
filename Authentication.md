@@ -29,15 +29,18 @@ curl -X POST -H "user: <USER>" -H "password: <PASSWORD>" http://127.0.0.1:8008/x
 ```
 
 ## Session
-**As of version 1.0.0 this feature is not available**
+- This feature is **not** available between v1.0.0 and v2.1.0
+- This feature **is** available since v2.1.1 (and up until v0.3.0)
 
-Alternatively you can also authenticate with a known session id. However here you need the
-**user id** instead of the username:
+Alternatively you can also authenticate with a known session id.
 
-- `user` with the user *id* as it's value
+- `user` with the username as it's value
 - `session` with the session id as it's value
+
+(In previous versions, up until v0.3.0, the *user id* had to be used instead of the username,
+in the version v2.1.1 and later the username is used just like with all authentication schemes above)
 
 Example
 ```sh
-curl -X POST -H "user: <ID>" -H "session: <SESSION_ID>" http://127.0.0.1:8008/xml/fetch
+curl -X POST -H "user: <USER>" -H "session: <SESSION_ID>" http://127.0.0.1:8008/xml/fetch
 ```
